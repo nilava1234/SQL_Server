@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: assignment3
+  labels:
+    app: assignment3
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: assignment3 
+  template:
+    metadata:
+      labels:
+        app: assignment3
+    spec:
+      containers:
+      - name: assignment3
+        image: gcr.io/cloud-computing-457423/greetings:latest
+        imagePullPolicy: Always 
+        ports:
+        - containerPort: 5001
+        env:
+        - name: GREETING
+          value: "{{ .Values.greeting }}"
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: assignment3 
+  labels:
+    app: assignment3
+spec:
+  selector:
+    app: assignment3
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 5001
+    nodePort: 30000
+  type: NodePort
